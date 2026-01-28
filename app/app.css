@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  /* Custom Colors - Perfect Touch Brand */
+  --color-purple-50: oklch(0.97 0.02 290);
+  --color-purple-100: oklch(0.94 0.05 290);
+  --color-purple-200: oklch(0.88 0.08 290);
+  --color-purple-300: oklch(0.78 0.12 290);
+  --color-purple-400: oklch(0.68 0.16 290);
+  --color-purple-500: oklch(0.58 0.19 290);
+  --color-purple-600: oklch(0.48 0.21 290);
+  --color-purple-700: oklch(0.40 0.19 290);
+  --color-purple-800: oklch(0.32 0.16 290);
+  --color-purple-900: oklch(0.24 0.12 290);
+  --color-purple-950: oklch(0.16 0.08 290);
+  
+  --color-orange-50: oklch(0.97 0.02 45);
+  --color-orange-100: oklch(0.94 0.05 45);
+  --color-orange-200: oklch(0.88 0.08 45);
+  --color-orange-300: oklch(0.78 0.12 45);
+  --color-orange-400: oklch(0.68 0.16 45);
+  --color-orange-500: oklch(0.58 0.19 45);
+  --color-orange-600: oklch(0.51 0.18 40);
+  --color-orange-700: oklch(0.44 0.16 40);
+  --color-orange-800: oklch(0.36 0.14 40);
+  --color-orange-900: oklch(0.28 0.11 40);
+  
+  /* Custom Breakpoint */
+  --breakpoint-3xl: 1920px;
+  
+  /* Custom Fonts */
+  --font-display: "Inter", system-ui, sans-serif;
+}
+
+/* Custom animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes diagonal-move {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 100% 100%;
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-diagonal {
+  animation: diagonal-move 20s linear infinite;
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+  }
+}
+
+/* Fallback: ensure content is visible if animations don't load */
+.motion-fade-in {
+  animation: fadeInFallback 0.6s ease-in forwards;
+}
+
+@keyframes fadeInFallback {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
